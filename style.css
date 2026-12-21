@@ -671,3 +671,66 @@ a.tool:hover .ar{transform:translate(3px,-3px);color:var(--hv)}
   .ft-art .ft-links a{font-size:14px;padding:8px 16px}
   .ft-art .pausebtn.br{bottom:auto;top:12px;right:12px}
 }
+
+/* ===== v14 ===== */
+.hnav-slot{margin-top:0;margin-bottom:28px}
+.stage-txt{padding-block:36px 32px}
+.stage-txt .sub{margin-top:28px}
+/* highlights: cinza mais claro que o fundo, texto branco */
+.hl-tile.v0,.hl-tile.v1{background:#2B2B2B!important;color:#fff}
+.hl-tile .tx{color:#fff}
+.hl-tile .k{color:#B8B8B8;opacity:1}
+.hl-tile .d{color:#E6E6E6}
+.hl-tile b{color:#fff}
+.hl-tile:hover b{color:#8DB8FF}
+/* cards de projeto: mesmo arredondamento dos highlights */
+.card .thumb,.homewrap .card .thumb{border-radius:12px;overflow:hidden}
+/* cavalo levemente borrado */
+.ft-art canvas{filter:blur(1.4px)}
+/* botões do footer: hover = texto laranja */
+.ft-links a:hover,.ft-art .ft-links a:hover{background:#141414;border-color:var(--or);color:var(--or)}
+
+/* ===== v15: highlights hover = quadradinhos para a direita; lab em faixas horizontais ===== */
+.hl-tile:hover b{color:#fff}
+.mq-rows{position:relative;padding-block:12px 72px}
+.mq{overflow:hidden;padding-block:14px}
+.mq-track{display:flex;width:max-content;animation:mqr 70s linear infinite;will-change:transform}
+.mq.rb .mq-track{animation-duration:95s}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.mq-rows:has(.mq:hover) .mq-track{animation-play-state:paused}
+.mq-rows.paused .mq-track{animation-play-state:paused}
+.mq .lab-item{flex:none;display:block;margin:0 20px 0 0;break-inside:auto;width:max-content}
+.mq .lab-item .m{height:clamp(200px,26vw,340px);width:auto;border-radius:12px;overflow:hidden}
+.mq .lab-item .m .media{height:100%}
+.mq .lab-item p{width:0;min-width:100%;margin-top:10px}
+.lab-pause{border:1px solid var(--line);background:#fff;z-index:6}
+.pausebtn.tr{position:absolute;right:20px;top:-18px}
+@media (prefers-reduced-motion:reduce){
+  .mq{overflow-x:auto}
+  .mq-track{animation:none;width:max-content}
+}
+@media(max-width:820px){.mq .lab-item .m{height:200px}}
+
+/* ===== v17: foto larga abaixo do texto ===== */
+.about{padding-block:72px 40px}
+.about-photo{width:100%;height:clamp(160px,22vw,280px);margin:0 0 56px;overflow:hidden;border-radius:12px}
+.about-photo .media{width:100%;height:100%;aspect-ratio:auto}
+.about-photo img,.about-photo video{width:100%;height:100%;object-fit:cover;object-position:center 47%;display:block}
+/* ===== v16: títulos iguais, currículo com foto abaixo do título, links do footer abaixo do título ===== */
+.stage-txt h1,.lab-intro h1,.about-r h1,.chead h1,.res h1{font-size:clamp(28px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;font-weight:600;max-width:980px}
+.about{display:flex;flex-direction:row;align-items:flex-start;gap:48px;padding-block:72px 64px}
+.about-r{display:flex;flex-direction:column;align-items:flex-start;gap:24px;flex:1;min-width:0}
+.about-r h1{margin:0}
+.about .photo{flex:0 0 clamp(200px,28vw,360px);margin:0}
+.about-r p{max-width:760px;margin:0}
+.about-r .btns{margin:0}
+@media(max-width:760px){.about{flex-direction:column;gap:28px}.about .photo{flex:none;width:min(100%,320px)}}
+.ft-in .ft-links{position:static;display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* ===== v18: foto com quadradinhos animados ===== */
+.about-photo{position:relative}
+.about-photo canvas{display:block;width:100%;height:100%}
+
+/* v19: foto maior */
+.about-photo{height:clamp(240px,50vw,640px)}
+.about-photo img,.about-photo video{object-position:center 45%}
